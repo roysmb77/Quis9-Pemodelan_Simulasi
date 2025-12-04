@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Prediksi Traffic - Monte Carlo</title>
+
+    <link rel="stylesheet" href="/static/style.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="container">
+
+    <h1>Prediksi Jumlah Kendaraan</h1>
+
+    <form method="POST" class="form-box">
+        <label>Pilih Jam:</label>
+        <select name="hour">
+            {% for i in range(0,24) %}
+                <option value="{{ i }}">{{ i }}:00</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Generate Prediksi</button>
+    </form>
+
+    {% if prediksi %}
+
+    <div class="card">
+        <h2>{{ prediksi }}</h2>
+        <p>Kendaraan (15 menit berikutnya)</p>
+    </div>
+
+    <div class="info-cards">
+        <div class="info-card">
+            <h3>Kategori</h3>
+            <p>{{ kategori }}</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Confidence</h3>
+            <p>{{ confidence }}%</p>
+        </div>
+
+        <div class="info-card">
+            <h3>Rentang</h3>
+            <p>{{ min_val }} - {{ max_val }}</p>
+        </div>
+    </div>
+
+    <h2 class="section-title">Distribusi Monte Carlo</h2>
+
+    <canvas id="chartSimulasi" width="400" height="200"></canvas>
+
+    <script>
+        var ctx = document.getElementById("chartSimulasi");
+
+        var dataSim = {{ simulasi|default([])|safe }};
+
+        // Convert simulasi menjadi histogram (manual)
+        const counts = {};
+        dataSim.forEach(val => counts[val] = (counts[val] || 0) + 1);
+
+        const labels = Object.keys(counts);
+        const values = Object.values(counts);
+
+        new Chart(ctx, {
+            type: "bar",
+            data: {
+                labels: labels,
+                datasets: [{
+                    label: "Frekuensi",
+                    data: values,
+                    backgroundColor: "rgba(110, 90, 200, 0.45)",
+                    borderColor: "rgba(110, 90, 200, 1)", 
+                    borderWidth: 1
+                }]
+            },
+            options: {
+                responsive: true,
+                scales: {
+                    x: { title: { display: true, text: "Jumlah Kendaraan" } },
+                    y: { title: { display: true, text: "Frekuensi" } }
+                }
+            }
+        });
+    </script>
+
+    <div class="insight-box">
+        <h3>Insight Prediksi</h3>
+        <p>
+            Lalu lintas diperkirakan berada pada kategori <b>{{ kategori }}</b>
+            dengan estimasi sekitar <b>{{ prediksi }} kendaraan</b>.
+            Confidence model sebesar <b>{{ confidence }}%</b> menunjukkan kestabilan prediksi.
+        </p>
+    </div>
+
+    {% endif %}
+
+</div>
+
+</body>
+</html>

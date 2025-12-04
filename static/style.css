@@ -1,0 +1,76 @@
+body {
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+    background: linear-gradient(180deg, #64f5, #007BFF);
+    background-attachment: fixed; /* FIX KUE LAPIS */
+    background-repeat: no-repeat; /* FIX KUE LAPIS */
+    font-family: 'Poppins', sans-serif;
+    color: white;
+    text-align: center;
+}
+
+.container {
+    padding: 40px;
+    max-width: 900px;
+    margin: auto;
+}
+
+button {
+    background: linear-gradient(90deg, #6a5acd, #7b68ee); /* indigo → soft purple */
+    color: white;
+    padding: 10px 22px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+button:hover {
+    background: linear-gradient(90deg, #7b68ee, #8a79ff); /* lebih terang saat hover */
+    transform: scale(1.05);
+}
+
+.card {
+    background: rgba(255,255,255,0.15);
+    padding: 20px;
+    border-radius: 15px;
+    width: 350px;
+    margin: 20px auto;
+    backdrop-filter: blur(10px);
+}
+
+.info-cards {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.info-card {
+    background: rgba(255,255,255,0.15);
+    padding: 15px;
+    border-radius: 12px;
+    width: 150px;
+}
+
+.section-title {
+    margin-top: 30px;
+    margin-bottom: 10px;
+}
+
+canvas {
+    margin-top: 15px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 15px;
+    padding: 10px;
+}
+
+.insight-box {
+    margin-top: 25px;
+    padding: 20px;
+    background: rgba(255,255,255,0.15);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+}
